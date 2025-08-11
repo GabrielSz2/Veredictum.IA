@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veredictum IA - Acompanhamento do Projeto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background-color: #121212;
+            --primary-purple: #8A2BE2; /* Violeta Azulado */
+            --light-purple: #9370DB;   /* Orquídea Média */
+            --text-color: #EAEAEA;
+            --text-muted: #A0A0A0;
+            --card-background: #1E1E1E;
+            --border-color: #2D2D2D;
+            --success-color: #28a745;
+            --in-progress-color: #ffc107;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(138, 43, 226, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 10px 15px rgba(138, 43, 226, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(138, 43, 226, 0);
+            }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--card-background);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        header h1 span {
+            color: var(--primary-purple);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: -30px;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--card-background);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid var(--border-color);
+        }
+        
+        .timeline-item.completed .timeline-icon {
+            border-color: var(--success-color);
+            color: var(--success-color);
+        }
+
+        .timeline-item.in-progress .timeline-icon {
+            border-color: var(--primary-purple);
+            color: var(--primary-purple);
+            animation: pulse 2s infinite;
+        }
+        
+        .timeline-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .timeline-content {
+            padding-left: 30px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-color);
+            margin: 0 0 8px 0;
+        }
+
+        .timeline-content p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 12px;
+        }
+
+        .status-badge.completed {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+
+        .status-badge.in-progress {
+            background-color: rgba(138, 43, 226, 0.1);
+            color: var(--primary-purple);
+            border: 1px solid var(--primary-purple);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <header>
+            <h1>Veredictum<span>.IA</span></h1>
+            <p>Acompanhe em tempo real a construção do seu sistema.</p>
+        </header>
+
+        <div class="timeline">
+            <!-- Etapa 1 -->
+            <div class="timeline-item completed">
+                <div class="timeline-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </div>
+                <div class="timeline-content">
+                    <h3>Etapa 1: Criação do Servidor</h3>
+                    <p>Estruturamos um servidor robusto e seguro para hospedar todas as ferramentas e garantir a performance do seu sistema.</p>
+                    <span class="status-badge completed">Concluído</span>
+                </div>
+            </div>
+
+            <!-- Etapa 2 -->
+            <div class="timeline-item completed">
+                <div class="timeline-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </div>
+                <div class="timeline-content">
+                    <h3>Etapa 2: Configuração das Ferramentas</h3>
+                    <p>Instalamos e configuramos as bibliotecas e frameworks de software que darão vida à inteligência do Veredictum IA.</p>
+                    <span class="status-badge completed">Concluído</span>
+                </div>
+            </div>
+
+            <!-- Etapa 3 -->
+            <div class="timeline-item completed">
+                <div class="timeline-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </div>
+                <div class="timeline-content">
+                    <h3>Etapa 3: Conexão e Extração de Dados</h3>
+                    <p>Estabelecemos a conexão com as fontes do Tribunal, permitindo a extração de dados públicos de forma precisa e atualizada.</p>
+                    <span class="status-badge completed">Concluído</span>
+                </div>
+            </div>
+
+            <!-- Etapa 4 -->
+            <div class="timeline-item in-progress">
+                <div class="timeline-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </div>
+                <div class="timeline-content">
+                    <h3>Etapa 4: Implementação do Sistema de Coleta</h3>
+                    <p>Estamos desenvolvendo o sistema de preenchimento inteligente para coletar e filtrar os dados, preparando-os para a análise.</p>
+                    <span class="status-badge in-progress">Em Andamento</span>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            &copy; 2025 Veredictum IA. Todos os direitos reservados.
+        </footer>
+    </div>
+
+</body>
+</html>
